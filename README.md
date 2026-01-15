@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# 💖 Love Letter AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A beautiful, AI-powered application that generates personalized, romantic love letters using the Groq API (Llama 3).
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **AI Generation**: Uses the `llama-3.3-70b-versatile` model to write heartfelt, creative letters.
+- **Customizable**: Input the recipient's name, a special memory, and a specific feeling to tailor the letter.
+- **Typewriter Effect**: Watch your letter appear character by character for a nostalgic feel.
+- **Private Mode**: Toggle to ensure your inputs feel secure (though we don't store anything anyway!).
+- **Download & Copy**: Easily copy the text or download it as a `.txt` file.
+- **Responsive Design**: Looks great on desktop and mobile.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **Framework**: React (Vite)
+- **Language**: TypeScript
+- **Styling**: CSS (Custom styling with a romantic theme)
+- **AI Model**: Llama 3 via Groq API
+- **Build Tool**: SWC + Vite
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18 or higher recommended)
+- A Groq API Key (Get one at [console.groq.com](https://console.groq.com))
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/alokgoldy/love-letter-ai.git
+    cd love-letter-ai
+    ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3.  **Set up Environment Variables**
+    Create a `.env` file in the root directory:
+    ```bash
+    touch .env
+    ```
+    Add your API key:
+    ```env
+    VITE_GROQ_API_KEY=your_groq_api_key_here
+    ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4.  **Run the development server**
+    ```bash
+    npm run dev
+    ```
+
+5.  **Open the app**
+    Visit `http://localhost:5173` in your browser.
+
+## 🔒 Privacy
+
+This application runs entirely on the client-side after the initial load. Your personal inputs are sent *only* to the Groq API for generation and are not stored on any other server or database.
+
+## 📄 License
+
+MIT
